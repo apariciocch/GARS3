@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GARS-3 – Hoja de respuestas automatizada</title>
-<meta name="claude:search" content="Formulario web del GARS-3 (Escala de Autismo de Gilliam, 3.ª edición) en español. Se califican 58 ítems de 0 a 3, calcula puntajes crudos por subescala, sumas de puntajes escalares, índice de autismo e interpretación, y exporta un informe en Word (.docx). Parecido a una hoja de calificación psicométrica.">
 <style>
 :root{--bg:#f7f6f2;--card:#fff;--ink:#1f2328;--mut:#5f6670;--line:#d9d6cc;--acc:#2f5d8a;--accbg:#e7eff7;--warn:#8a5a00;--warnbg:#fff4d6}
 @media (prefers-color-scheme:dark){:root{--bg:#16181b;--card:#202327;--ink:#e8e8e6;--mut:#a0a5ac;--line:#383c42;--acc:#8db8e6;--accbg:#26364a;--warn:#f0c470;--warnbg:#3a3017}}
@@ -172,42 +171,42 @@ const A=[[1,'<1','','','','','',''],[2,'<1','','','0-1','','',''],[3,'1','','0',
 const B=[['>99',0,87,140],['>99',0,86,139],['>99',0,85,137],['>99',0,84,136],['99',0,83,134],['99',0,82,133],['99',0,81,131],['98',0,80,130],['98',0,79,128],['97',0,78,127],['96',55,0,126],['95',54,77,125],['95',0,76,124],['94',53,0,123],['93',0,75,122],['92',52,74,121],['91',0,73,120],['90',51,0,119],['89',50,72,118],['87',0,71,117],['86',49,0,116],['84',0,70,115],['82',48,69,114],['79',47,68,112],['77',46,67,111],['73',45,66,109],['70',0,65,108],['68',44,0,107],['65',43,64,106],['63',0,63,105],['61',42,0,104],['58',0,62,103],['55',41,61,102],['50',40,60,100],['47',39,59,99],['42',38,58,97],['39',0,57,96],['37',37,0,95],['35',0,56,94],['32',36,55,93],['30',35,54,92],['25',34,53,90],['23',0,52,89],['21',33,0,88],['19',0,51,87],['18',32,50,86],['16',31,0,85],['14',0,49,84],['13',30,48,83],['10',29,47,81],['9',0,46,80],['8',28,0,79],['7',27,45,78],['6',0,44,77],['5',26,0,76],['5',0,43,75],['4',25,42,74],['3',24,0,73],['3',0,41,72],['3',23,40,71],['2',22,39,69],['1',0,38,68],['1',21,0,67],['1',20,37,66],['1',0,36,65],['<1',19,0,64],['<1',0,35,63],['<1',18,34,62],['<1',0,33,61],['<1',17,0,60],['<1',16,32,59],['<1',0,31,58],['<1',15,0,57],['<1',0,30,56],['<1',14,29,55],['<1',13,28,53],['<1',12,27,52],['<1',0,26,50],['<1',0,25,49],['<1',0,24,47],['<1',0,23,46],['<1',0,22,44],['<1',0,21,43]];
 const SCOL={RB:2,SI:3,SC:4,ER:5,CS:6,MS:7};
 function ssLook(k,x){
-  for(const r of A){const t=r[SCOL[k]];if(!t)continue;const [lo,hi]=t.split('-').map(Number);if(x>=lo&&x<=(hi??lo))return [r[0],r[1]]}
-  return null}
+for(const r of A){const t=r[SCOL[k]];if(!t)continue;const [lo,hi]=t.split('-').map(Number);if(x>=lo&&x<=(hi??lo))return [r[0],r[1]]}
+return null}
 function aiLook(k,sum){
-  const c=k==='AI4'?1:2;
-  if(k==='AI4'&&sum<12)return [50,'<1'];
-  for(const r of B)if(r[c]===sum)return [r[3],r[0]];
-  return null}
+const c=k==='AI4'?1:2;
+if(k==='AI4'&&sum<12)return [50,'<1'];
+for(const r of B)if(r[c]===sum)return [r[3],r[0]];
+return null}
 
 // ---- construir ítems
 const box=$('items');
 SUBS.forEach(s=>{
-  const w=document.createElement('div');w.id='g_'+s.k;w.style.marginTop='14px';
-  const h=document.createElement('div');h.className='hd';
-  h.innerHTML='<h2 style="margin:0"></h2><span class="chip" id="c_'+s.k+'"></span>';
-  h.firstChild.textContent=s.t;w.appendChild(h);
-  for(let n=s.a;n<=s.b;n++){
-    const r=document.createElement('div');r.className='item';
-    const t=document.createElement('div');t.className='t';
-    const sp=document.createElement('span');sp.className='n';sp.textContent=n+'.';
-    t.appendChild(sp);t.appendChild(document.createTextNode(IT[n-1]));
-    const o=document.createElement('div');o.className='opts';
-    for(let v=0;v<=3;v++){
-      const i=document.createElement('input');i.type='radio';i.name='q'+n;i.id='q'+n+'_'+v;i.value=v;
-      const l=document.createElement('label');l.htmlFor=i.id;l.textContent=v;
-      o.appendChild(i);o.appendChild(l);
-    }
-    r.appendChild(t);r.appendChild(o);w.appendChild(r);
-  }
-  box.appendChild(w);
+const w=document.createElement('div');w.id='g_'+s.k;w.style.marginTop='14px';
+const h=document.createElement('div');h.className='hd';
+h.innerHTML='<h2 style="margin:0"></h2><span class="chip" id="c_'+s.k+'"></span>';
+h.firstChild.textContent=s.t;w.appendChild(h);
+for(let n=s.a;n<=s.b;n++){
+const r=document.createElement('div');r.className='item';
+const t=document.createElement('div');t.className='t';
+const sp=document.createElement('span');sp.className='n';sp.textContent=n+'.';
+t.appendChild(sp);t.appendChild(document.createTextNode(IT[n-1]));
+const o=document.createElement('div');o.className='opts';
+for(let v=0;v<=3;v++){
+const i=document.createElement('input');i.type='radio';i.name='q'+n;i.id='q'+n+'_'+v;i.value=v;
+const l=document.createElement('label');l.htmlFor=i.id;l.textContent=v;
+o.appendChild(i);o.appendChild(l);
+}
+r.appendChild(t);r.appendChild(o);w.appendChild(r);
+}
+box.appendChild(w);
 });
 // ---- tabla subescalas
 const tb=$('subs');
 SUBS.forEach(s=>{
-  const tr=document.createElement('tr');
-  tr.innerHTML='<td></td><td id="raw_'+s.k+'">—</td><td><input type="text" id="pc_'+s.k+'"></td><td><input type="number" id="ss_'+s.k+'"></td><td>1</td>';
-  tr.firstChild.textContent=s.n;tb.appendChild(tr);
+const tr=document.createElement('tr');
+tr.innerHTML='<td></td><td id="raw_'+s.k+'">—</td><td><input type="text" id="pc_'+s.k+'"></td><td><input type="number" id="ss_'+s.k+'"></td><td>1</td>';
+tr.firstChild.textContent=s.n;tb.appendChild(tr);
 });
 
 const val=n=>{const c=document.querySelector('input[name=q'+n+']:checked');return c?+c.value:null};
@@ -216,101 +215,103 @@ const skipped=s=>s.nv&&$('noverbal').checked;
 function raw(s){let sum=0,ans=0;for(let n=s.a;n<=s.b;n++){const v=val(n);if(v!==null){sum+=v;ans++}}return{sum,ans,tot:s.b-s.a+1}}
 
 function interpret(ai){
-  if(ai===''||isNaN(ai))return null;
-  if(ai<=54)return{p:'Improbable',n:'No TEA (sin nivel DSM-5)'};
-  if(ai<=70)return{p:'Probable',n:'Nivel 1 – Apoyo mínimo requerido'};
-  if(ai<=100)return{p:'Muy probable',n:'Nivel 2 – Requiere apoyo sustancial'};
-  return{p:'Muy probable',n:'Nivel 3 – Requiere un apoyo muy importante'};
+if(ai===''||isNaN(ai))return null;
+if(ai<=54)return{p:'Improbable',n:'No TEA (sin nivel DSM-5)'};
+if(ai<=70)return{p:'Probable',n:'Nivel 1 – Apoyo mínimo requerido'};
+if(ai<=100)return{p:'Muy probable',n:'Nivel 2 – Requiere apoyo sustancial'};
+return{p:'Muy probable',n:'Nivel 3 – Requiere un apoyo muy importante'};
 }
 function calc(){
-  SUBS.forEach(s=>{
-    const g=$('g_'+s.k);g.classList.toggle('dis',!!skipped(s));
-    const r=raw(s);
-    $('c_'+s.k).textContent=skipped(s)?'omitida':'Crudo '+r.sum+' · '+r.ans+'/'+r.tot;
-    const c=$('raw_'+s.k);
-    if(skipped(s))c.textContent='—';else c.textContent=r.ans?r.sum+(r.ans<r.tot?' (incompleto)':''):'—';
-    if(!skipped(s)&&r.ans===r.tot){const l=ssLook(s.k,r.sum);if(l){$('ss_'+s.k).value=l[0];$('pc_'+s.k).value=l[1]}}
-  });
-  const ssv=k=>{const e=$('ss_'+k);return e.value===''?null:+e.value};
-  const sum=ks=>{const a=ks.map(ssv);return a.every(x=>x!==null)?a.reduce((x,y)=>x+y,0):null};
-  const s4=sum(['RB','SI','SC','ER']),s6=sum(['RB','SI','SC','ER','CS','MS']);
-  $('sum4').textContent=s4===null?'—':s4;$('sum6').textContent=s6===null?'—':s6;
-  [['AI4',s4,'ai4','aip4'],['AI6',s6,'ai6','aip6']].forEach(([k,sm,a,p])=>{
-    if(sm!==null){const l=aiLook(k,sm);if(l){$(a).value=l[0];$(p).value=l[1]}}
-  });
-  if($('noverbal').checked){$('aiuse').value='ai4';['ai6','aip6'].forEach(i=>$(i).value='')}
-  Array.from($('aiuse').options).forEach(o=>o.disabled=(o.value==='ai6'&&$('noverbal').checked));
-  const it=interpret($($('aiuse').value).value===''?'':+$($('aiuse').value).value);
-  $('interp').innerHTML=it?'Probabilidad de TEA: <b>'+it.p+'</b><br>Nivel de severidad (DSM-5): <b>'+it.n+'</b>':'Complete el Índice de Autismo para ver la interpretación.';
-  return {s4,s6,it};
+SUBS.forEach(s=>{
+const g=$('g_'+s.k);g.classList.toggle('dis',!!skipped(s));
+const r=raw(s);
+$('c_'+s.k).textContent=skipped(s)?'omitida':'Crudo '+r.sum+' · '+r.ans+'/'+r.tot;
+const c=$('raw_'+s.k);
+if(skipped(s))c.textContent='—';else c.textContent=r.ans?r.sum+(r.ans<r.tot?' (incompleto)':''):'—';
+if(!skipped(s)&&r.ans===r.tot){const l=ssLook(s.k,r.sum);if(l){$('ss_'+s.k).value=l[0];$('pc_'+s.k).value=l[1]}}
+});
+const ssv=k=>{const e=$('ss_'+k);return e.value===''?null:+e.value};
+const sum=ks=>{const a=ks.map(ssv);return a.every(x=>x!==null)?a.reduce((x,y)=>x+y,0):null};
+const s4=sum(['RB','SI','SC','ER']),s6=sum(['RB','SI','SC','ER','CS','MS']);
+$('sum4').textContent=s4===null?'—':s4;$('sum6').textContent=s6===null?'—':s6;
+[['AI4',s4,'ai4','aip4'],['AI6',s6,'ai6','aip6']].forEach(([k,sm,a,p])=>{
+if(sm!==null){const l=aiLook(k,sm);if(l){$(a).value=l[0];$(p).value=l[1]}}
+});
+if($('noverbal').checked){$('aiuse').value='ai4';['ai6','aip6'].forEach(i=>$(i).value='')}
+Array.from($('aiuse').options).forEach(o=>o.disabled=(o.value==='ai6'&&$('noverbal').checked));
+const it=interpret($($('aiuse').value).value===''?'':+$($('aiuse').value).value);
+$('interp').innerHTML=it?'Probabilidad de TEA: <b>'+it.p+'</b><br>Nivel de severidad (DSM-5): <b>'+it.n+'</b>':'Complete el Índice de Autismo para ver la interpretación.';
+return {s4,s6,it};
 }
 function edad(){
-  const a=$('fnac').value,b=$('fev').value;
-  if(!a||!b){$('edad').value='';return}
-  const A=new Date(a),B=new Date(b);
-  let y=B.getFullYear()-A.getFullYear(),m=B.getMonth()-A.getMonth(),d=B.getDate()-A.getDate();
-  if(d<0){m--;d+=new Date(B.getFullYear(),B.getMonth(),0).getDate()}
-  if(m<0){y--;m+=12}
-  $('edad').value=(y<0)?'':y+' años, '+m+' meses, '+d+' días';
+const a=$('fnac').value,b=$('fev').value;
+if(!a||!b){$('edad').value='';return}
+const A=new Date(a+'T00:00:00'),B=new Date(b+'T00:00:00');
+let y=B.getFullYear()-A.getFullYear(),m=B.getMonth()-A.getMonth(),d=B.getDate()-A.getDate();
+if(d<0){m--;d+=new Date(B.getFullYear(),B.getMonth(),0).getDate()}
+if(m<0){y--;m+=12}
+$('edad').value=(y<0)?'':y+' años, '+m+' meses, '+d+' días';
 }
 document.addEventListener('input',e=>{if(e.target.id==='fnac'||e.target.id==='fev')edad();calc()});
 document.addEventListener('change',()=>{calc()});
 $('btnClear').onclick=()=>{
-  document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);
-  ['ss_','pc_'].forEach(p=>SUBS.forEach(s=>$(p+s.k).value=''));
-  ['ai4','aip4','ai6','aip6'].forEach(i=>$(i).value='');calc();$('msg').textContent='Respuestas borradas.';
+document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);
+['ss_','pc_'].forEach(p=>SUBS.forEach(s=>$(p+s.k).value=''));
+['ai4','aip4','ai6','aip6'].forEach(i=>$(i).value='');calc();$('msg').textContent='Respuestas borradas.';
 };
 
 // ---- Word
-let DL=null;
-(async()=>{try{DL=await claude.use('downloads')}catch(e){DL=null}})();
 $('btnWord').onclick=async()=>{
-  const msg=$('msg');
-  if(!window.docx){msg.textContent='No se pudo cargar la librería de Word (revise su conexión).';return}
-  const r=calc(),D=window.docx;
-  const P=(t,o={})=>new D.Paragraph({spacing:{after:o.after??80},alignment:o.al,heading:o.h,children:[new D.TextRun({text:String(t),bold:o.b,size:o.sz,color:o.c})]});
-  const cell=(t,o={})=>new D.TableCell({shading:o.sh?{fill:'E7EFF7',type:D.ShadingType.CLEAR,color:'auto'}:undefined,margins:{top:50,bottom:50,left:90,right:90},width:o.w?{size:o.w,type:D.WidthType.PERCENTAGE}:undefined,columnSpan:o.span,children:[P(t,{b:o.b,after:0,sz:20})]});
-  const tab=(rows)=>new D.Table({width:{size:100,type:D.WidthType.PERCENTAGE},rows:rows.map(rw=>new D.TableRow({children:rw}))});
-  const g=id=>$(id).value||'';
-  const info=[['Nombre del individuo',g('nombre')],['Escuela',g('escuela')],['Informante',g('informante')],['Relación con el individuo',g('relacion')],['Lo conoce por',g('conoce')],['Evaluador',g('evaluador')],['Título',g('titulo')],['Grado',g('grado')],['Sexo',g('sexo')],['Fecha de evaluación',g('fev')],['Fecha de nacimiento',g('fnac')],['Edad cronológica',g('edad')]];
-  const t1=tab(info.map(([a,b])=>[cell(a,{b:1,sh:1,w:35}),cell(b,{w:65})]));
-  const t2=tab([[cell('Subescala',{b:1,sh:1,w:44}),cell('Crudo',{b:1,sh:1,w:14}),cell('Rango percentil',{b:1,sh:1,w:14}),cell('Punt. escalar',{b:1,sh:1,w:14}),cell('SEM',{b:1,sh:1,w:14})],
-    ...SUBS.map(s=>{const sk=skipped(s);const rw=raw(s);return[cell(s.n),cell(sk?'omitida':(rw.ans?rw.sum:'')),cell(sk?'':g('pc_'+s.k)),cell(sk?'':g('ss_'+s.k)),cell('1')]})]);
-  const t3=tab([[cell('Compuesto',{b:1,sh:1,w:34}),cell('Suma escalares',{b:1,sh:1,w:22}),cell('Índice de Autismo',{b:1,sh:1,w:22}),cell('Percentil',{b:1,sh:1,w:12}),cell('SEM',{b:1,sh:1,w:10})],
-    [cell('Índice de Autismo (4)'),cell(r.s4??''),cell(g('ai4')),cell(g('aip4')),cell('4')],
-    [cell('Índice de Autismo (6)'),cell(r.s6??''),cell(g('ai6')),cell(g('aip6')),cell('4')]]);
-  const guia=tab([[cell('Índice de Autismo',{b:1,sh:1}),cell('≤ 54',{b:1,sh:1}),cell('55-70',{b:1,sh:1}),cell('71-100',{b:1,sh:1}),cell('≥ 101',{b:1,sh:1})],
-    [cell('Probabilidad de TEA'),cell('Improbable'),cell('Probable'),cell('Muy probable'),cell('Muy probable')],
-    [cell('Nivel de severidad (DSM-5)'),cell('No TEA'),cell('Nivel 1'),cell('Nivel 2'),cell('Nivel 3')]]);
-  const itemRows=[[cell('N.º',{b:1,sh:1,w:8}),cell('Ítem',{b:1,sh:1,w:80}),cell('Punt.',{b:1,sh:1,w:12})]];
-  SUBS.forEach(s=>{
-    itemRows.push([cell(s.t+(skipped(s)?' (omitida)':''),{b:1,sh:1,span:3})]);
-    for(let n=s.a;n<=s.b;n++){const v=val(n);itemRows.push([cell(n),cell(IT[n-1]),cell(skipped(s)||v===null?'':v)])}
-  });
-  const t5=tab(itemRows);
-  const aiName=$('aiuse').value==='ai6'?'Índice de Autismo (6)':'Índice de Autismo (4)';
-  const kids=[
-    P('GARS-3 – Escala de Autismo de Gilliam (3.ª ed.)',{b:1,sz:34,after:40}),
-    P('Hoja de resumen y respuesta',{sz:24,c:'5F6670',after:200}),
-    P('Sección 1: Información',{b:1,sz:26}),t1,P('',{}),
-    ...($('noverbal').checked?[P('Nota: la persona es muda o no se comunica; solo se completaron cuatro subescalas (Estilo Cognoscitivo y Habla Inadecuada omitidas).',{b:1,c:'8A5A00'})]:[]),
-    P('Sección 2: Rendimiento en subescalas',{b:1,sz:26}),t2,P('',{}),
-    P('Sección 3: Rendimiento de compuestos',{b:1,sz:26}),t3,P('',{}),
-    P('Interpretación',{b:1,sz:26}),
-    P(r.it?aiName+' — Probabilidad de TEA: '+r.it.p+'. Nivel de severidad (DSM-5): '+r.it.n+'.':'Índice de Autismo no ingresado.',{}),
-    P('Sección 4: Guía de interpretación',{b:1,sz:22}),guia,P('',{}),
-    P('Sección 5: Calificaciones por ítem (0 a 3)',{b:1,sz:26}),t5,P('',{}),
-    P('Basado en una traducción no oficial del GARS-3 (James E. Gilliam), solo uso didáctico. Resultado de apoyo: no sustituye el juicio clínico.',{sz:18,c:'5F6670'})];
-  const doc=new D.Document({sections:[{properties:{page:{margin:{top:900,bottom:900,left:900,right:900}}},children:kids}]});
-  const blob=await D.Packer.toBlob(doc);
-  const nom=(g('nombre')||'evaluado').replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||'evaluado';
-  const fn='GARS-3 '+nom+'.docx';
-  if(!DL){msg.textContent='La descarga no está disponible en esta vista. Abra el enlace del artefacto en el navegador de claude.ai.';return}
-  try{await DL.save({filename:fn,data:blob});msg.textContent='Archivo guardado: '+fn}
-  catch(e){msg.textContent=(e&&e.code==='declined')?'Descarga cancelada.':'No se pudo guardar el archivo ('+(e&&e.code||'error')+').'}
+const msg=$('msg');
+if(!window.docx){msg.textContent='No se pudo cargar la librería de Word (revise su conexión).';return}
+const r=calc(),D=window.docx;
+const P=(t,o={})=>new D.Paragraph({spacing:{after:o.after??80},alignment:o.al,heading:o.h,children:[new D.TextRun({text:String(t),bold:o.b,size:o.sz,color:o.c})]});
+const cell=(t,o={})=>new D.TableCell({shading:o.sh?{fill:'E7EFF7',type:D.ShadingType.CLEAR,color:'auto'}:undefined,margins:{top:50,bottom:50,left:90,right:90},width:o.w?{size:o.w,type:D.WidthType.PERCENTAGE}:undefined,columnSpan:o.span,children:[P(t,{b:o.b,after:0,sz:20})]});
+const tab=(rows)=>new D.Table({width:{size:100,type:D.WidthType.PERCENTAGE},rows:rows.map(rw=>new D.TableRow({children:rw}))});
+const g=id=>$(id).value||'';
+const info=[['Nombre del individuo',g('nombre')],['Escuela',g('escuela')],['Informante',g('informante')],['Relación con el individuo',g('relacion')],['Lo conoce por',g('conoce')],['Evaluador',g('evaluador')],['Título',g('titulo')],['Grado',g('grado')],['Sexo',g('sexo')],['Fecha de evaluación',g('fev')],['Fecha de nacimiento',g('fnac')],['Edad cronológica',g('edad')]];
+const t1=tab(info.map(([a,b])=>[cell(a,{b:1,sh:1,w:35}),cell(b,{w:65})]));
+const t2=tab([[cell('Subescala',{b:1,sh:1,w:44}),cell('Crudo',{b:1,sh:1,w:14}),cell('Rango percentil',{b:1,sh:1,w:14}),cell('Punt. escalar',{b:1,sh:1,w:14}),cell('SEM',{b:1,sh:1,w:14})],
+...SUBS.map(s=>{const sk=skipped(s);const rw=raw(s);return[cell(s.n),cell(sk?'omitida':(rw.ans?rw.sum:'')),cell(sk?'':g('pc_'+s.k)),cell(sk?'':g('ss_'+s.k)),cell('1')]})]);
+const t3=tab([[cell('Compuesto',{b:1,sh:1,w:34}),cell('Suma escalares',{b:1,sh:1,w:22}),cell('Índice de Autismo',{b:1,sh:1,w:22}),cell('Percentil',{b:1,sh:1,w:12}),cell('SEM',{b:1,sh:1,w:10})],
+[cell('Índice de Autismo (4)'),cell(r.s4??''),cell(g('ai4')),cell(g('aip4')),cell('4')],
+[cell('Índice de Autismo (6)'),cell(r.s6??''),cell(g('ai6')),cell(g('aip6')),cell('4')]]);
+const guia=tab([[cell('Índice de Autismo',{b:1,sh:1}),cell('≤ 54',{b:1,sh:1}),cell('55-70',{b:1,sh:1}),cell('71-100',{b:1,sh:1}),cell('≥ 101',{b:1,sh:1})],
+[cell('Probabilidad de TEA'),cell('Improbable'),cell('Probable'),cell('Muy probable'),cell('Muy probable')],
+[cell('Nivel de severidad (DSM-5)'),cell('No TEA'),cell('Nivel 1'),cell('Nivel 2'),cell('Nivel 3')]]);
+const itemRows=[[cell('N.º',{b:1,sh:1,w:8}),cell('Ítem',{b:1,sh:1,w:80}),cell('Punt.',{b:1,sh:1,w:12})]];
+SUBS.forEach(s=>{
+itemRows.push([cell(s.t+(skipped(s)?' (omitida)':''),{b:1,sh:1,span:3})]);
+for(let n=s.a;n<=s.b;n++){const v=val(n);itemRows.push([cell(n),cell(IT[n-1]),cell(skipped(s)||v===null?'':v)])}
+});
+const t5=tab(itemRows);
+const aiName=$('aiuse').value==='ai6'?'Índice de Autismo (6)':'Índice de Autismo (4)';
+const kids=[
+P('GARS-3 – Escala de Autismo de Gilliam (3.ª ed.)',{b:1,sz:34,after:40}),
+P('Hoja de resumen y respuesta',{sz:24,c:'5F6670',after:200}),
+P('Sección 1: Información',{b:1,sz:26}),t1,P('',{}),
+...($('noverbal').checked?[P('Nota: la persona es muda o no se comunica; solo se completaron cuatro subescalas (Estilo Cognoscitivo y Habla Inadecuada omitidas).',{b:1,c:'8A5A00'})]:[]),
+P('Sección 2: Rendimiento en subescalas',{b:1,sz:26}),t2,P('',{}),
+P('Sección 3: Rendimiento de compuestos',{b:1,sz:26}),t3,P('',{}),
+P('Interpretación',{b:1,sz:26}),
+P(r.it?aiName+' — Probabilidad de TEA: '+r.it.p+'. Nivel de severidad (DSM-5): '+r.it.n+'.':'Índice de Autismo no ingresado.',{}),
+P('Sección 4: Guía de interpretación',{b:1,sz:22}),guia,P('',{}),
+P('Sección 5: Calificaciones por ítem (0 a 3)',{b:1,sz:26}),t5,P('',{}),
+P('Basado en una traducción no oficial del GARS-3 (James E. Gilliam), solo uso didáctico. Resultado de apoyo: no sustituye el juicio clínico.',{sz:18,c:'5F6670'})];
+const doc=new D.Document({sections:[{properties:{page:{margin:{top:900,bottom:900,left:900,right:900}}},children:kids}]});
+const blob=await D.Packer.toBlob(doc);
+const nom=(g('nombre')||'evaluado').replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||'evaluado';
+const fn='GARS-3 '+nom+'.docx';
+try{
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;a.download=fn;
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+msg.textContent='Archivo descargado: '+fn;
+}catch(e){msg.textContent='No se pudo generar el archivo.'}
 };
 calc();
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
