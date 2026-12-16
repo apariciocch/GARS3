@@ -296,8 +296,7 @@ $('btnWord').onclick=async()=>{
     P('Interpretación',{b:1,sz:26}),
     P(r.it?aiName+' — Probabilidad de TEA: '+r.it.p+'. Nivel de severidad (DSM-5): '+r.it.n+'.':'Índice de Autismo no ingresado.',{}),
     P('Sección 4: Guía de interpretación',{b:1,sz:22}),guia,P('',{}),
-    P('Sección 5: Calificaciones por ítem (0 a 3)',{b:1,sz:26}),t5,P('',{}),
-    P('Basado en una traducción no oficial del GARS-3 (James E. Gilliam), solo uso didáctico. Resultado de apoyo: no sustituye el juicio clínico.',{sz:18,c:'5F6670'})];
+    P('Sección 5: Calificaciones por ítem (0 a 3)',{b:1,sz:26}),t5,P('',{})];
   const doc=new D.Document({sections:[{properties:{page:{margin:{top:900,bottom:900,left:900,right:900}}},children:kids}]});
   const blob=await D.Packer.toBlob(doc);
   const nom=(g('nombre')||'evaluado').replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||'evaluado';
